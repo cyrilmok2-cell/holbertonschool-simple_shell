@@ -44,5 +44,5 @@ returns the exit status of the last executed command, or 0 on normal termination
 .BR bash (1),
 .BR execve (2)
 .SH AUTHORS
-Written by Sekantsi Mokhohlane (cyrilmok2@gmail.com) and Mampheteng Koote (mamphetengkoote402@gmail.com)
+Written by Sekantsi Mokhohlane <cyrilmok2@gmail.com> and Mampheteng Koote <mamphetengkoote402@gmail.com>.
 
