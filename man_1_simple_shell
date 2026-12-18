@@ -1,0 +1,48 @@
+.\" Manpage for hsh (Simple Shell)
+.TH man 1 "18 December 2026" "1.0" "hsh man page"
+.SH NAME
+.B hsh
+\- simple UNIX command line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a custom UNIX command line interpreter written in C that reads commands from standard input or a file and executes them.
+.PP
+It operates in both interactive mode (displaying a \fB($) \fR prompt) and non-interactive mode (reading commands piped from standard input).
+.SH USAGE
+.SS Interactive Mode
+Run the compiled shell executable:
+.PP
+.RS
+$ ./hsh
+.br
+($) /bin/ls
+.br
+AUTHORS  README.md  man_1_simple_shell
+.br
+($) exit
+.RE
+.SS Non-Interactive Mode
+Pipe commands directly into the shell:
+.PP
+.RS
+$ echo "/bin/ls" | ./hsh
+.RE
+.SH BUILTINS
+.TP
+.B exit
+Exits the simple shell.
+.TP
+.B env
+Prints the current environment variables.
+.SH EXIT STATUS
+.B hsh
+returns the exit status of the last executed command, or 0 on normal termination.
+.SH SEE ALSO
+.BR sh (1),
+.BR bash (1),
+.BR execve (2)
+.SH AUTHORS
+Written by Sekantsi Mokhohlane (cyrilmok2@gmail.com) and Mampheteng Koote (mamphetengkoote402@gmail.com)
+
