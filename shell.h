@@ -11,6 +11,7 @@
 
 extern char **environ;
 
+char *find_command(char *command);
 int execute_cmd(char **args, char *prog_name, int count);
 
 #endif /* SHELL_H */

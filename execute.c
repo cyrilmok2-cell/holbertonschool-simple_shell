@@ -12,26 +12,30 @@ int execute_cmd(char **args, char *prog_name, int count)
 {
 	pid_t child_pid;
 	int status;
+	char *command_path;
 
-	(void)count;
+	command_path = find_command(args[0]);
+	if (command_path == NULL)
+	{
+		fprintf(stderr, "%s: %d: %s: not found\n",
+			prog_name, count, args[0]);
+		return (127);
+	}
 
 	child_pid = fork();
 	if (child_pid == -1)
 	{
 		perror(prog_name);
+		free(command_path);
 		return (1);
 	}
 	if (child_pid == 0)
 	{
-		if (execve(args[0], args, environ) == -1)
-		{
-			perror(prog_name);
-			exit(127);
-		}
+		execve(command_path, args, environ);
+		perror(args[0]);
+		exit(126);
 	}
-	else
-	{
-		wait(&status);
-	}
+	wait(&status);
+	free(command_path);
 	return (0);
 }
