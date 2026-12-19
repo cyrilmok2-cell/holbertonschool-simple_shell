@@ -59,6 +59,7 @@ int main(int ac, char **av)
 	char *args[64];
 	size_t len = 0;
 	int count = 0;
+	int status = 0;
 
 	(void)ac;
 	while (read_input(&line, &len))
@@ -72,8 +73,8 @@ int main(int ac, char **av)
 		if (strcmp(args[0], "exit") == 0)
 			break;
 
-		execute_cmd(args, av[0], count);
+		status = execute_cmd(args, av[0], count);
 	}
 	free(line);
-	return (0);
+	return (status);
 }
