@@ -51,7 +51,7 @@ static void tokenize(char *line, char **args)
  * @ac: Argument count
  * @av: Argument vector
  *
- * Return: Always 0
+ * Return: Status of the last command
  */
 int main(int ac, char **av)
 {
@@ -73,8 +73,15 @@ int main(int ac, char **av)
 		if (strcmp(args[0], "exit") == 0)
 			break;
 
+		if (strcmp(args[0], "env") == 0)
+		{
+			print_env();
+			continue;
+		}
+
 		status = execute_cmd(args, av[0], count);
 	}
 	free(line);
 	return (status);
 }
+
