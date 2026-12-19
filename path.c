@@ -22,6 +22,24 @@ static char *build_path(char *directory, char *command)
 }
 
 /**
+ * get_path - Finds the PATH environment variable
+ *
+ * Return: PATH value, or NULL if not found
+ */
+static char *get_path(void)
+{
+	char **env;
+
+	for (env = environ; *env != NULL; env++)
+	{
+		if (strncmp(*env, "PATH=", 5) == 0)
+			return (*env + 5);
+	}
+
+	return (NULL);
+}
+
+/**
  * find_command - Searches PATH for a command
  * @command: Command entered by the user
  *
@@ -38,8 +56,8 @@ char *find_command(char *command)
 		return (NULL);
 	}
 
-	path = getenv("PATH");
-	if (path == NULL)
+	path = get_path();
+	if (path == NULL || path[0] == '\0')
 		return (NULL);
 
 	path_copy = strdup(path);
@@ -69,3 +87,4 @@ char *find_command(char *command)
 	free(path_copy);
 	return (NULL);
 }
+
